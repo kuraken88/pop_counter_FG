@@ -1,0 +1,5 @@
+{
+  "name": "QR Landing Counter",
+  "description": "A split-view landing page that tracks visits, device types, and timestamps, deployed on Vercel.",
+  "requestFramePermissions": []
+}

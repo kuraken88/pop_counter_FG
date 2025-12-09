@@ -1,0 +1,45 @@
+import React, { useEffect, useState, useRef } from 'react';
+import RecipePanel from './components/RecipePanel';
+import LinePanel from './components/LinePanel';
+import { logVisitToApi, prepareVisitPayload } from './services/visitor';
+
+const App: React.FC = () => {
+  const [totalVisits, setTotalVisits] = useState<number | null>(null);
+  const hasLoggedRef = useRef(false);
+
+  useEffect(() => {
+    // Prevent double logging in React Strict Mode
+    if (hasLoggedRef.current) return;
+    hasLoggedRef.current = true;
+
+    const logVisit = async () => {
+      const payload = prepareVisitPayload();
+      console.log('Recording visit:', payload);
+      const visits = await logVisitToApi(payload);
+      if (visits !== null) {
+        setTotalVisits(visits);
+      }
+    };
+
+    logVisit();
+  }, []);
+
+  return (
+    <div className="flex flex-col md:flex-row h-full w-full">
+      {/* Left / Top Side - Recipe */}
+      <RecipePanel url="https://www.pelican14.co.jp/blog.php#a02" />
+
+      {/* Right / Bottom Side - LINE Contacts */}
+      <LinePanel />
+
+      {/* Visitor Counter - Bottom Right Floating Badge */}
+      <div className="fixed bottom-4 right-4 z-50 pointer-events-none select-none">
+        <div className="bg-white/80 backdrop-blur-md border border-gray-200 shadow-sm rounded-full px-4 py-1.5 text-xs font-medium text-gray-500">
+          {totalVisits !== null ? `累計訪問数: ${totalVisits}` : '集計中...'}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;
