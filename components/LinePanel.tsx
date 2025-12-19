@@ -3,12 +3,12 @@ import { MessageCircle, QrCode } from 'lucide-react';
 import { LinkItem } from '../types';
 
 const LINE_LINKS: LinkItem[] = [
-  { id: '1', label: 'ファミリーガーデン ペリカン薬局 野芥店', url: '#' },
-  { id: '2', label: 'ファミリーガーデン ペリカン薬局 野方店', url: '#' },
-  { id: '3', label: 'ペリカン薬局 大濠店', url: '#' },
-  { id: '4', label: 'ファミリーガーデン ペリカン薬局 大野城店', url: 'https://line.me/R/ti/p/%40491urmsz' },
-  { id: '5', label: 'ペリカン薬局 須恵店', url: '#' },
-  { id: '6', label: 'ペリカン薬局 乙金店', url: '#' },
+  { id: '1', label: 'ファミリーガーデン ペリカン薬局 野芥店', url: 'https://line.me/R/ti/p/@658bzmib' },
+  { id: '2', label: 'ファミリーガーデン ペリカン薬局 野方店', url: 'https://line.me/R/ti/p/@874nymxm' },
+  { id: '3', label: 'ペリカン薬局 大濠店', url: 'https://line.me/R/ti/p/@153ejxja' },
+  { id: '4', label: 'ファミリーガーデン ペリカン薬局 大野城店', url: 'https://line.me/R/ti/p/@491urmsz' },
+  { id: '5', label: 'ペリカン薬局 須恵店', url: 'https://line.me/R/ti/p/@879giprn' },
+  { id: '6', label: 'ペリカン薬局 乙金店', url: 'https://line.me/R/ti/p/@439vfdqt' },
 ];
 
 const LinePanel: React.FC = () => {
