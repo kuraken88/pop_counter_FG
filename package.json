@@ -13,7 +13,7 @@
     "lucide-react": "^0.556.0",
     "react": "^19.2.1",
     "@vercel/node": "^5.5.15",
-    "@vercel/kv": "^3.0.0"
+    "redis": "^4.7.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

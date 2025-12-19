@@ -197,3 +197,4 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ isVisible, onClose }) => {
 };
 
 export default AdminPanel;
+

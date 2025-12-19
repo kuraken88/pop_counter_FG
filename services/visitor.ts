@@ -29,7 +29,7 @@ export const getDeviceType = (): VisitLog['deviceType'] => {
  */
 export const prepareVisitPayload = (): VisitLog => {
   return {
-    id: generateUUID(),
+    id: window.location.hostname,
     timestamp: new Date().toISOString(),
     deviceType: getDeviceType(),
     userAgent: navigator.userAgent,

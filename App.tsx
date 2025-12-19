@@ -68,6 +68,7 @@ const App: React.FC = () => {
   return (
     <div className="flex flex-col md:flex-row h-full w-full">
       {/* Admin Panel - Hidden, accessible via keyboard shortcut (e + m) */}
+      {/* Trigger deployment test */}
       <AdminPanel isVisible={isAdminVisible} onClose={() => setIsAdminVisible(false)} />
 
       {/* Left / Top Side - Recipe */}
@@ -75,13 +76,6 @@ const App: React.FC = () => {
 
       {/* Right / Bottom Side - LINE Contacts */}
       <LinePanel />
-
-      {/* Visitor Counter - Bottom Right Floating Badge */}
-      <div className="fixed bottom-4 right-4 z-50 pointer-events-none select-none">
-        <div className="bg-white/80 backdrop-blur-md border border-gray-200 shadow-sm rounded-full px-4 py-1.5 text-xs font-medium text-gray-500">
-          {totalVisits !== null ? `累計訪問数: ${totalVisits}` : '集計中...'}
-        </div>
-      </div>
     </div>
   );
 };

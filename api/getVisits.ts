@@ -1,5 +1,30 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { createClient } from '@vercel/kv';
+import { createClient } from 'redis';
+
+// Create Redis client connection (reused across requests)
+let redisClient: ReturnType<typeof createClient> | null = null;
+
+async function getRedisClient() {
+  if (redisClient) {
+    return redisClient;
+  }
+
+  if (!process.env.REDIS_URL) {
+    return null;
+  }
+
+  redisClient = createClient({
+    url: process.env.REDIS_URL,
+  });
+
+  redisClient.on('error', (err) => {
+    console.error('Redis Client Error:', err);
+    redisClient = null; // Reset on error
+  });
+
+  await redisClient.connect();
+  return redisClient;
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   // Set CORS headers
@@ -18,26 +43,25 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    // Check if Vercel KV is configured
-    if (!process.env.KV_REST_API_URL || !process.env.KV_REST_API_TOKEN) {
+    // Check if Redis is configured
+    const client = await getRedisClient();
+    if (!client) {
       return res.status(503).json({ 
         success: false, 
-        message: 'Vercel KV not configured. Please ensure KV_REST_API_URL and KV_REST_API_TOKEN are set in your Vercel environment variables.' 
+        message: 'Redis not configured. Please ensure REDIS_URL is set in your Vercel environment variables.',
+        debug: {
+          hasRedisUrl: !!process.env.REDIS_URL
+        }
       });
     }
 
-    const kv = createClient({
-      url: process.env.KV_REST_API_URL,
-      token: process.env.KV_REST_API_TOKEN,
-    });
-
     // Get total visit count (default to 0 if key doesn't exist)
-    const visitCounterValue = await kv.get('visit_counter');
+    const visitCounterValue = await client.get('visit_counter');
     const totalVisits = visitCounterValue !== null ? Number(visitCounterValue) : 0;
     
     // Get all visit logs (limit to last 1000 for performance)
     // Returns empty array if key doesn't exist
-    const visitLogsRaw = await kv.lrange('visit_logs', 0, 999) || [];
+    const visitLogsRaw = await client.lRange('visit_logs', 0, 999) || [];
     const visitLogs = visitLogsRaw.map((log: string) => {
       try {
         return JSON.parse(log);
